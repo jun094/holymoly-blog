@@ -1,0 +1,106 @@
+---
+title: Hello World
+description: HolyMoly Blog의 첫 번째 포스트입니다. 블로그 기능을 테스트합니다.
+date: "2026-02-15"
+tags:
+  - blog
+  - intro
+published: true
+---
+
+## Welcome
+
+HolyMoly Blog에 오신 것을 환영합니다. 이 블로그에서는 웹 개발, React, TypeScript에 대한 기술적인 내용을 다룹니다.
+
+## 코드 블록 테스트
+
+Next.js App Router에서 페이지를 만드는 방법입니다:
+
+```tsx title="app/page.tsx"
+export default function Page() {
+  return (
+    <main>
+      <h1>Hello, World!</h1> // [!code highlight]
+      <p>This is my first blog post.</p>
+    </main>
+  );
+}
+```
+
+TypeScript 인터페이스 예시:
+
+```ts title="types.ts"
+interface BlogPost {
+  title: string;
+  description: string;
+  date: string;
+  tags: string[];
+  published: boolean;
+}
+```
+
+### Diff 하이라이팅
+
+```ts
+function greet(name: string) {
+  console.log("Hello, " + name); // [!code --]
+  console.log(`Hello, ${name}!`); // [!code ++]
+}
+```
+
+### 패키지 매니저 탭
+
+```bash tab="npm"
+npm install fumadocs-core fumadocs-mdx
+```
+
+```bash tab="pnpm"
+pnpm add fumadocs-core fumadocs-mdx
+```
+
+```bash tab="yarn"
+yarn add fumadocs-core fumadocs-mdx
+```
+
+## Callout 컴포넌트
+
+<Callout type="info" title="참고">
+fumadocs의 headless 접근 방식을 사용하면 UI를 완전히 커스텀할 수 있습니다.
+</Callout>
+
+<Callout type="tip">
+shadcn/ui의 CVA 패턴을 활용하면 일관된 컴포넌트 스타일링이 가능합니다.
+</Callout>
+
+<Callout type="warn" title="주의">
+`fumadocs-ui`는 사용하지 않습니다. headless 모드만 활용합니다.
+</Callout>
+
+<Callout type="error" title="에러">
+빌드 실패 시 `.source/` 디렉토리를 삭제하고 다시 시도해보세요.
+</Callout>
+
+> 이것은 인용 블록입니다. 중요한 내용을 강조할 때 사용합니다.
+
+### 기능 목록
+
+- MDX 기반 콘텐츠 관리
+- Shiki 구문 강조 (빌드 타임 처리)
+- 다크 모드 지원
+- Table of Contents 자동 생성
+- 반응형 디자인
+- 코드 블록 탭 그룹
+- Callout 컴포넌트
+- 검색 기능 (Orama)
+
+## 이미지 테스트
+
+MDX에서 이미지를 사용하는 예시입니다:
+
+![테스트 이미지](/images/test-image.png)
+
+### 다음 단계
+
+1. 더 많은 포스트 작성
+2. 태그 필터링 구현 ✓
+3. 검색 기능 추가 ✓

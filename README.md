@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# holymoly zero
+
+Next.js + fumadocs 기반 기술 블로그
+
+## Tech Stack
+
+- **Framework**: Next.js 16 (App Router, SSG)
+- **Content**: fumadocs-mdx (headless)
+- **Styling**: Tailwind CSS v4, shadcn/ui (base-maia)
+- **Code**: Shiki + Twoslash
+- **Comments**: giscus (GitHub Discussions)
+- **Analytics**: Vercel Analytics
+- **Lint/Format**: Biome
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Scripts
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Command | Description |
+|---|---|
+| `pnpm dev` | 개발 서버 실행 |
+| `pnpm build` | 프로덕션 빌드 |
+| `pnpm lint` | Biome 린트 |
+| `pnpm format` | Biome 포맷 |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project Structure
 
-## Learn More
+```
+content/blog/       # MDX 블로그 포스트
+src/app/            # Next.js App Router 페이지
+src/components/     # React 컴포넌트
+src/styles/         # CSS 모듈 (theme, prose, code-block, twoslash)
+public/images/      # 정적 이미지
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Environment Variables
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+# giscus (GitHub Discussions 댓글)
+NEXT_PUBLIC_GISCUS_REPO=
+NEXT_PUBLIC_GISCUS_REPO_ID=
+NEXT_PUBLIC_GISCUS_CATEGORY=
+NEXT_PUBLIC_GISCUS_CATEGORY_ID=
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# Site URL (OG Image 등)
+NEXT_PUBLIC_SITE_URL=
+```

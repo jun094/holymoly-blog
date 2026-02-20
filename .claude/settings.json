@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": ["Bash(node -e:*)"],
+    "additionalDirectories": [
+      "/Users/zero.choi/Desktop/dev-zero/HolyMoly/holymoly-blog/src/components/ui"
+    ]
+  }
+}
