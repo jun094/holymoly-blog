@@ -97,6 +97,23 @@ export const mdxComponents: MDXComponents = {
   img: ({ src, alt, width, height, ...props }) => {
     if (!src) return null;
 
+    const isStaticImport =
+      typeof src === "object" && "src" in src && "width" in src;
+
+    if (isStaticImport) {
+      return (
+        <Image
+          src={src}
+          alt={alt ?? ""}
+          className="rounded-lg"
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          placeholder="blur"
+          style={{ width: "100%", height: "auto" }}
+          {...props}
+        />
+      );
+    }
+
     const w =
       typeof width === "string" ? Number.parseInt(width, 10) : (width ?? 800);
     const h =
